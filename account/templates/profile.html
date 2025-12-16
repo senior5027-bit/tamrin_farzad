@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <title>پروفایل کاربری</title>
+    <link rel="stylesheet" href="{% static 'css/profile.css' %}">
+</head>
+<body>
+
+    <div class="profile-box">
+        <h2>پروفایل کاربری</h2>
+
+        <div class="profile-item">
+            <span>ایمیل:</span>
+            <strong>{{ request.user.email }}</strong>
+        </div>
+
+        <div class="profile-item">
+            <span>نام:</span>
+            <strong>{{ profile.first_name }}</strong>
+        </div>
+
+        <div class="profile-item">
+            <span>نام خانوادگی:</span>
+            <strong>{{ profile.last_name|default:"—" }}</strong>
+        </div>
+
+        <div class="profile-item">
+            <span>بیو:</span>
+            <p>{{ profile.bio|default:"بیو وارد نشده" }}</p>
+        </div>
+
+        <a href="{% url 'account:logout' %}" class="logout">خروج از حساب</a>
+    </div>
+
+</body>
+</html>

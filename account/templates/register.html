@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ثبت نام</title>
+
+    <!-- ✅ مسیر صحیح CSS -->
+    <link rel="stylesheet" href="{% static 'css/register.css' %}">
+</head>
+<body>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <h1>ثبت نام</h1>
+
+        {{ form.as_p }}
+
+        <button type="submit">ثبت نام</button>
+
+        {% if form.errors %}
+            <div style="color: red; margin-top: 15px;">
+                {{ form.errors }}
+            </div>
+        {% endif %}
+    </form>
+
+</body>
+</html>
